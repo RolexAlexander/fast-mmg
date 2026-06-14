@@ -1,0 +1,45 @@
+services:
+  basic_server:
+    build:
+      context: ./basic_server
+    container_name: mmg-basic-server
+    restart: unless-stopped
+    env_file: .env
+    # environment:
+    #   # API base URL and merchant credentials for MMG. Replace with your values.
+    #   MMG_API_BASE: "https://uat-api.mmg.gy"
+    #   MMG_MERCHANT_MID: "YOUR_MERCHANT_MID"
+    #   MMG_MERCHANT_MKEY: "YOUR_MKEY"
+    #   MMG_MERCHANT_MSECRET: "YOUR_MSECRET"
+    #   MMG_API_KEY: "YOUR_API_KEY"
+    #   LOG_DIR: "/var/log/app"
+    #   LOG_LEVEL: "INFO"
+    #   # Resource token credentials for automatic token refresh
+    #   RESOURCETOKEN_APIKEY: "YOUR_RESOURCETOKEN_API_KEY"
+    #   MMG_PASSWORD: "YOUR_MERCHANT_PASSWORD"
+    #   # Optional: override the token endpoint and token lifetime
+    #   # RESOURCE_TOKEN_URL: "https://gtt-uat-oauth2-service-api.qpass.com:9143/oauth2-endpoint/oauth/resourcetoken"
+    #   TOKEN_LIFETIME_SECONDS: "3300"
+    volumes:
+      - ./logs/basic_server:/var/log/app
+      - ./keys:/keys:ro
+    ports:
+      - "8000:5560"
+
+  signed_server:
+    build:
+      context: ./signed_server
+    container_name: mmg-signed-server
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - ./logs/signed_server:/var/log/app
+      - ./keys:/keys:ro
+    ports:
+      - "8001:8001"
+
+volumes:
+  # Named volumes can be defined here if you prefer to persist logs elsewhere
+  # but for simplicity we mount host directories above
+  logs:
+    driver: local

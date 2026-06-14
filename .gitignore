@@ -1,0 +1,24 @@
+# Ignore local environment variables and test/temp scripts
+.env
+z.py
+z.PY
+
+# Python bytecode/cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environments
+.venv
+venv/
+ENV/
+env/
+
+# IDE files
+.vscode/
+.idea/
+
+# Local logs/keys (usually generated or sensitive)
+logs/
+keys/*.pem
+!keys/*.example.pem
