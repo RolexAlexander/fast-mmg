@@ -4,14 +4,14 @@ This repository contains two FastAPI-based services designed to interact with th
 **Mobile Money Guyana (MMG)** APIs. Both services aim to make it easy to
 integrate with MMG’s checkout and balance check capabilities while following
 production-ready best practices such as structured logging, health checks,
-webhook support and secure containerisation.  
+webhook support and secure containerisation.
 
 ## Services
 
 There are two distinct services contained in this repository:
 
-1. **`basic_server`** – a service exposing specific wrappers for MMG REST API endpoints.  
-   - Implements a `/balance-check` endpoint (GET) to query account balance.  
+1. **`basic_server`** – a service exposing specific wrappers for MMG REST API endpoints.
+   - Implements a `/balance-check` endpoint (GET) to query account balance.
    - Implements `/transaction-history` (GET) and `/transaction-details` (GET) to fetch statements and transactions.
    - Implements `/transaction-reversal` (POST) to perform reversals.
    - Exposes a `/checkout` (POST) endpoint to generate checkout URLs.
@@ -19,13 +19,13 @@ There are two distinct services contained in this repository:
    - Exposes a `/webhook` endpoint for MMG callback notifications.
    - Uses Python’s built‑in `logging` library with a rotating file handler to persist logs to disk and to the console.
 
-2. **`signed_server`** – a service specialising in encrypted checkout flows.  
+2. **`signed_server`** – a service specialising in encrypted checkout flows.
    - Provides `/generate-checkout` to create a checkout URL using RSA
-     encryption in exactly the same way shown in the original script.  
+     encryption in exactly the same way shown in the original script.
    - Adds `/decrypt-token` so that you can verify or inspect an encrypted
-     response token.  
+     response token.
    - Also exposes the generic MMG proxy route (`/mmg/{path}`) and a `/webhook`
-     for handling callbacks.  
+     for handling callbacks.
    - Uses the same structured logging and health check patterns as the
      `basic_server`.
 
@@ -33,20 +33,20 @@ There are two distinct services contained in this repository:
 
 ### Prerequisites
 
-- **Docker** and **Docker Compose** installed on your machine.  
+- **Docker** and **Docker Compose** installed on your machine.
 - Your MMG credentials: merchant ID (`MMG_MERCHANT_MID`), resource token
   (`MMG_MERCHANT_TOKEN`), merchant key and secret (`MMG_MERCHANT_MKEY` and
-  `MMG_MERCHANT_MSECRET`), and MMG API key (`MMG_API_KEY`).  
+  `MMG_MERCHANT_MSECRET`), and MMG API key (`MMG_API_KEY`).
 - Your checkout configuration: `SECRET_KEY` and `CLIENT_ID` from MMG’s
-  documentation.  
+  documentation.
 - RSA key pair matching your merchant MSISDN. Place your private and
   public PEM files in the `keys/` directory. The provided example uses
   `7771058.private.pem` and `7771058.public.pem`.
 
 ### Running the services
 
-1. Copy your PEM files into the `mmg-payment-servers/keys` directory.  
-2. Update the `docker-compose.yml` file with your own environment values.  
+1. Copy your PEM files into the `mmg-payment-servers/keys` directory.
+2. Update the `docker-compose.yml` file with your own environment values.
 3. From the repository root run:
 
 ```sh
@@ -79,7 +79,7 @@ Content-Type: application/json
 
 {
   "amount": 1000,
-  "description": "Top‑up", 
+  "description": "Top‑up",
   "merchant_transaction_id": "INV-9876"
 }
 ```
@@ -111,14 +111,14 @@ handler to perform your own business logic.
 
 The services include the following production‑oriented features:
 
-- **Structured logging** with rotation to avoid uncontrolled log growth.  
-- **Health check endpoints** (`/healthz`).  
+- **Structured logging** with rotation to avoid uncontrolled log growth.
+- **Health check endpoints** (`/healthz`).
 - **Graceful error handling** and clear exceptions when configuration is
-  missing.  
-- **Environment‑driven configuration** using Docker Compose.  
+  missing.
+- **Environment‑driven configuration** using Docker Compose.
 - **TLS termination ready** – run behind a reverse proxy such as Nginx or
-  Traefik for HTTPS.  
-- **Stateless** – no local database is required.  
+  Traefik for HTTPS.
+- **Stateless** – no local database is required.
 - **Generic proxy** allows immediate support for additional MMG endpoints
   without code changes.
 
