@@ -40,8 +40,12 @@ There are two distinct services contained in this repository:
 - Your checkout configuration: `SECRET_KEY` and `CLIENT_ID` from MMG’s
   documentation.
 - RSA key pair matching your merchant MSISDN. Place your private and
-  public PEM files in the `keys/` directory. The provided example uses
-  `7771058.private.pem` and `7771058.public.pem`.
+  public PEM files in the `basic_server/keys/` directory.
+
+> **All credentials in this repository are placeholders.** The PEM files in
+> `basic_server/keys/` are intentionally empty and only show where yours go.
+> Replace them, and the values in `.env.example`, with the credentials MMG
+> gives you, and never commit the real ones.
 
 ### Running the services
 
